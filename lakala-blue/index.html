@@ -3,356 +3,519 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>拉卡拉POS机代理加盟中心 - 商务蓝风格</title>
-    <meta name="keywords" content="拉卡拉POS机,POS机代理,POS机加盟,电签POS机,智能POS机">
-    <meta name="description" content="拉卡拉POS机代理加盟中心，提供电签POS机、智能POS机代理加盟服务，全国招商热线：13520131960">
-    
-    <!-- Bootstrap 4.6 -->
+    <title>拉卡拉POS机代理加盟中心 - 官方授权 总部直签</title>
+    <meta name="keywords" content="拉卡拉POS机,POS机代理,POS机加盟,电签POS机,智能POS机,收款音响,收款码">
+    <meta name="description" content="拉卡拉POS机代理加盟中心，官方授权，总部直签，分润丰厚。全国招商热线：13520131960">
+
+    <!-- CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
-    <!-- Swiper -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@4.5.1/dist/css/swiper.min.css">
-    <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
-    
+
     <style>
+        /* ========== 基础变量 ========== */
         :root {
             --primary: #0066CC;
             --secondary: #004499;
             --accent: #FF6600;
+            --dark-bg: #1A1A2E;
+            --light-bg: #F8F9FA;
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
             color: #333;
             line-height: 1.6;
+            overflow-x: hidden;
         }
-        
-        /* 导航栏 */
-        .navbar {
+
+        a { text-decoration: none; transition: all 0.3s ease; }
+        img { max-width: 100%; }
+
+        /* ========== 1. 透明导航栏 ========== */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav.scrolled {
             background: #fff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 15px 0;
-            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
         }
-        
-        .navbar-brand {
-            font-size: 1.5rem;
-            font-weight: bold;
+
+        .main-nav .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff !important;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav.scrolled .navbar-brand {
             color: var(--primary) !important;
         }
-        
-        .navbar-brand img {
-            height: 40px;
-        }
-        
-        .nav-link {
-            color: #333 !important;
+
+        .main-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
             font-weight: 500;
-            padding: 10px 20px !important;
-            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            padding: 8px 18px !important;
+            position: relative;
+            transition: color 0.3s ease;
         }
-        
-        .nav-link.active, .nav-link:hover {
-            color: var(--primary) !important;
+
+        .main-nav.scrolled .nav-link {
+            color: #333 !important;
         }
-        
-        .navbar-toggler {
-            border-color: var(--primary);
+
+        .main-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
         }
-        
-        .navbar-toggler-icon {
+
+        .main-nav .nav-link:hover::after,
+        .main-nav .nav-link.active::after {
+            width: 60%;
+        }
+
+        .main-nav .nav-link:hover,
+        .main-nav .nav-link.active {
+            color: var(--accent) !important;
+        }
+
+        .main-nav .nav-cta {
+            background: var(--accent);
+            color: #fff !important;
+            border-radius: 25px;
+            padding: 8px 24px !important;
+            font-weight: 600;
+        }
+
+        .main-nav .nav-cta::after { display: none; }
+
+        .main-nav .nav-cta:hover {
+            background: #e65c00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+        }
+
+        .main-nav .navbar-toggler {
+            border: none;
+            outline: none;
+            padding: 0;
+        }
+
+        .main-nav .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .main-nav.scrolled .navbar-toggler-icon {
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='%230066CC' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
-        
-        .top-bar {
-            background: var(--primary);
-            color: #fff;
-            padding: 8px 0;
-            font-size: 14px;
-        }
-        
-        .top-bar a {
-            color: #fff;
-        }
-        
-        /* Banner轮播 */
-        .banner-section {
+
+        /* ========== 2. 全屏 Hero Banner ========== */
+        .hero-banner {
             position: relative;
-        }
-        
-        .swiper-container {
             width: 100%;
-            height: 500px;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://picsum.photos/1920/1080?random=10') center/cover no-repeat;
+            overflow: hidden;
         }
-        
-        .swiper-slide {
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
-        
-        .swiper-slide::before {
+
+        .hero-banner::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, rgba(0,102,204,0.7) 0%, rgba(0,68,153,0.7) 100%);
-        }
-        
-        .slide-content {
-            position: relative;
+            background: linear-gradient(135deg, rgba(0, 68, 153, 0.85) 0%, rgba(26, 26, 46, 0.8) 100%);
             z-index: 1;
-            color: #fff;
-            text-align: center;
-            padding-top: 150px;
         }
-        
-        .slide-content h2 {
-            font-size: 3rem;
-            font-weight: bold;
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
             margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
         }
-        
-        .slide-content p {
-            font-size: 1.3rem;
-            margin-bottom: 30px;
+
+        .hero-content .hero-sub {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            letter-spacing: 4px;
         }
-        
-        .btn-primary {
-            background: var(--primary);
-            border-color: var(--primary);
-            padding: 12px 35px;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: all 0.3s ease;
+
+        .hero-content .hero-sub span {
+            display: inline-block;
+            margin: 0 10px;
+            position: relative;
         }
-        
-        .btn-primary:hover {
-            background: var(--secondary);
-            border-color: var(--secondary);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0,102,204,0.4);
+
+        .hero-content .hero-sub span:not(:last-child)::after {
+            content: '|';
+            margin-left: 20px;
+            color: rgba(255, 255, 255, 0.4);
         }
-        
-        .btn-accent {
+
+        .btn-cta {
+            display: inline-block;
             background: var(--accent);
-            border-color: var(--accent);
             color: #fff;
-            padding: 12px 35px;
-            border-radius: 30px;
-            font-weight: bold;
+            padding: 16px 50px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 102, 0, 0.4);
         }
-        
-        .btn-accent:hover {
+
+        .btn-cta:hover {
             background: #e65c00;
-            border-color: #e65c00;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 102, 0, 0.5);
             color: #fff;
         }
-        
-        .swiper-pagination-bullet-active {
-            background: var(--primary);
-        }
-        
-        .swiper-button-next, .swiper-button-prev {
-            color: #fff;
-        }
-        
-        /* 代理加盟政策 */
-        .policy-section {
-            padding: 80px 0;
-            background: #f8f9fa;
-        }
-        
-        .section-title {
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
             text-align: center;
-            margin-bottom: 50px;
+            animation: bounceDown 2s infinite;
         }
-        
-        .section-title h2 {
-            font-size: 2.2rem;
-            font-weight: bold;
-            color: #333;
+
+        .hero-scroll-hint i {
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ========== 通用 Section 标题 ========== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #222;
             margin-bottom: 15px;
         }
-        
-        .section-title p {
-            color: #666;
-            font-size: 1.1rem;
+
+        .section-header p {
+            font-size: 1.05rem;
+            color: #888;
         }
-        
-        .section-title::after {
-            content: '';
+
+        .section-header .title-line {
             display: block;
             width: 60px;
             height: 4px;
             background: var(--primary);
-            margin: 20px auto 0;
+            margin: 18px auto 0;
             border-radius: 2px;
         }
-        
-        .policy-card {
-            background: #fff;
-            border-radius: 15px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            margin-bottom: 30px;
-            height: 100%;
-        }
-        
-        .policy-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-        }
-        
-        .policy-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-        }
-        
-        .policy-icon i {
-            font-size: 35px;
-            color: #fff;
-        }
-        
-        .policy-card h3 {
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: #333;
-        }
-        
-        .policy-card p {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-        
-        /* 热门产品 */
+
+        /* ========== 3. 产品中心 ========== */
         .products-section {
-            padding: 80px 0;
+            padding: 100px 0;
+            background: #fff;
         }
-        
+
         .product-card {
             background: #fff;
-            border-radius: 15px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
             transition: all 0.3s ease;
             margin-bottom: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
         }
-        
+
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
         }
-        
-        .product-img {
+
+        .product-card .card-img-wrap {
             position: relative;
             overflow: hidden;
-            height: 200px;
+            height: 220px;
+            background: var(--light-bg);
         }
-        
-        .product-img img {
+
+        .product-card .card-img-wrap img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s ease;
         }
-        
-        .product-card:hover .product-img img {
-            transform: scale(1.1);
+
+        .product-card:hover .card-img-wrap img {
+            transform: scale(1.08);
         }
-        
-        .product-badge {
+
+        .product-card .card-img-wrap .card-badge {
             position: absolute;
             top: 15px;
-            left: 15px;
+            right: 15px;
             background: var(--accent);
             color: #fff;
-            padding: 5px 15px;
+            padding: 4px 14px;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
+            font-size: 0.75rem;
+            font-weight: 700;
         }
-        
-        .product-info {
-            padding: 20px;
+
+        .product-card .card-body-custom {
+            padding: 25px 20px;
         }
-        
-        .product-info h4 {
-            font-size: 1.1rem;
-            font-weight: bold;
+
+        .product-card .card-body-custom h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #222;
             margin-bottom: 10px;
-            color: #333;
         }
-        
-        .product-info p {
-            color: #666;
+
+        .product-card .card-body-custom p {
             font-size: 0.9rem;
+            color: #777;
+            line-height: 1.7;
             margin-bottom: 15px;
         }
-        
-        .product-price {
+
+        .product-card .card-body-custom .card-link {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .product-card .card-body-custom .card-link:hover {
+            color: var(--secondary);
+        }
+
+        .product-card .card-body-custom .card-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .product-card .card-body-custom .card-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ========== 4. 代理加盟政策 ========== */
+        .policy-section {
+            padding: 100px 0;
+            background: var(--light-bg);
+        }
+
+        .policy-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            gap: 50px;
+        }
+
+        .policy-item:last-child { margin-bottom: 0; }
+
+        .policy-item .policy-img {
+            flex: 0 0 45%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .policy-item .policy-img img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .policy-item:hover .policy-img img {
+            transform: scale(1.05);
+        }
+
+        .policy-item .policy-text {
+            flex: 1;
+        }
+
+        .policy-item .policy-text .policy-icon-wrap {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .policy-item .policy-text .policy-icon-wrap i {
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .policy-item .policy-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .policy-item .policy-text p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.9;
+        }
+
+        /* 偶数行反转：文左图右 */
+        .policy-item.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* ========== 5. 数据统计 ========== */
+        .stats-section {
+            padding: 100px 0;
+            background: var(--dark-bg);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 102, 204, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stats-section .section-header h2 { color: #fff; }
+        .stats-section .section-header p { color: rgba(255, 255, 255, 0.6); }
+        .stats-section .section-header .title-line { background: var(--accent); }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .stat-item .stat-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 102, 204, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover .stat-icon {
+            background: rgba(0, 102, 204, 0.35);
+            transform: scale(1.1);
+        }
+
+        .stat-item .stat-icon i {
+            font-size: 32px;
             color: var(--accent);
-            font-size: 1.3rem;
-            font-weight: bold;
         }
-        
-        .product-price small {
-            color: #999;
-            font-size: 0.8rem;
-            text-decoration: line-through;
-            margin-left: 10px;
-        }
-        
-        /* 为什么选择我们 */
-        .advantages-section {
-            padding: 80px 0;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+
+        .stat-item .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
             color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.2;
         }
-        
-        .advantages-section .section-title h2 {
-            color: #fff;
+
+        .stat-item .stat-number .stat-unit {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
         }
-        
-        .advantages-section .section-title p {
-            color: rgba(255,255,255,0.8);
+
+        .stat-item .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
         }
-        
-        .advantages-section .section-title::after {
+
+        /* ========== 6. 为什么选择我们 ========== */
+        .why-section {
+            padding: 100px 0;
             background: #fff;
         }
-        
-        .advantage-card {
+
+        .why-card {
             text-align: center;
-            padding: 30px 20px;
+            padding: 40px 25px;
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
             margin-bottom: 30px;
+            height: 100%;
         }
-        
-        .advantage-icon {
-            width: 100px;
-            height: 100px;
-            background: rgba(255,255,255,0.15);
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            border-color: transparent;
+        }
+
+        .why-card .why-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 68, 153, 0.1));
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -360,206 +523,281 @@
             margin: 0 auto 25px;
             transition: all 0.3s ease;
         }
-        
-        .advantage-card:hover .advantage-icon {
-            background: rgba(255,255,255,0.25);
-            transform: scale(1.1);
+
+        .why-card:hover .why-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
         }
-        
-        .advantage-icon i {
-            font-size: 45px;
+
+        .why-card .why-icon i {
+            font-size: 38px;
+            color: var(--primary);
+            transition: color 0.3s ease;
+        }
+
+        .why-card:hover .why-icon i {
             color: #fff;
         }
-        
-        .advantage-card h3 {
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-bottom: 15px;
+
+        .why-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 12px;
         }
-        
-        .advantage-card p {
-            color: rgba(255,255,255,0.8);
-            font-size: 0.95rem;
+
+        .why-card p {
+            font-size: 0.9rem;
+            color: #777;
+            line-height: 1.8;
         }
-        
-        /* CTA区块 */
+
+        /* ========== 7. CTA 联系区 ========== */
         .cta-section {
-            padding: 80px 0;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 60%, var(--dark-bg) 100%);
             text-align: center;
             color: #fff;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-section .cta-inner {
+            position: relative;
+            z-index: 1;
+        }
+
         .cta-section h2 {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 20px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
         }
-        
-        .cta-section p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            opacity: 0.9;
+
+        .cta-section .cta-desc {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 35px;
         }
-        
-        .cta-phone {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 30px;
+
+        .cta-section .cta-phone {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
         }
-        
-        .cta-phone i {
-            margin-right: 15px;
+
+        .cta-section .cta-phone i {
             color: var(--accent);
+            margin-right: 15px;
+            animation: ring 1.5s ease-in-out infinite;
         }
-        
-        /* 页脚 */
-        .footer {
-            background: #1a1a2e;
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0); }
+            10% { transform: rotate(15deg); }
+            20% { transform: rotate(-15deg); }
+            30% { transform: rotate(10deg); }
+            40% { transform: rotate(-10deg); }
+            50% { transform: rotate(0); }
+        }
+
+        .cta-section .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-section .btn-cta-outline {
+            display: inline-block;
+            border: 2px solid #fff;
             color: #fff;
-            padding: 60px 0 30px;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
-        
+
+        .cta-section .btn-cta-outline:hover {
+            background: #fff;
+            color: var(--primary);
+        }
+
+        /* ========== 8. 页脚 ========== */
+        .site-footer {
+            background: var(--dark-bg);
+            color: #fff;
+            padding: 80px 0 0;
+        }
+
         .footer-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 25px;
+            font-size: 1.15rem;
+            font-weight: 700;
             color: #fff;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
         }
-        
+
         .footer-title::after {
             content: '';
-            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
             width: 40px;
             height: 3px;
             background: var(--primary);
-            margin-top: 10px;
+            border-radius: 2px;
         }
-        
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
         .footer-links {
             list-style: none;
             padding: 0;
         }
-        
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-        
+
+        .footer-links li { margin-bottom: 12px; }
+
         .footer-links a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
             transition: all 0.3s ease;
         }
-        
+
         .footer-links a:hover {
             color: var(--primary);
             padding-left: 5px;
         }
-        
-        .footer-contact p {
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 10px;
+
+        .footer-links a i {
+            margin-right: 8px;
+            font-size: 0.8rem;
         }
-        
-        .footer-contact i {
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-contact-item i {
             color: var(--primary);
-            margin-right: 10px;
-            width: 20px;
-        }
-        
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 30px;
-            margin-top: 40px;
+            margin-right: 12px;
+            margin-top: 4px;
+            width: 16px;
             text-align: center;
         }
-        
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
         .footer-bottom p {
-            color: rgba(255,255,255,0.5);
-            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
             margin-bottom: 5px;
         }
-        
+
         .footer-bottom a {
-            color: rgba(255,255,255,0.5);
+            color: rgba(255, 255, 255, 0.4);
         }
-        
-        /* 手机底部导航 */
-        .mobile-nav {
+
+        .footer-bottom a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== 9. 手机底部导航 ========== */
+        .mobile-bottom-nav {
             display: none;
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             background: #fff;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.1);
             z-index: 999;
-            padding: 10px 0;
+            padding: 8px 0;
+            padding-bottom: calc(8px + env(safe-area-inset-bottom));
         }
-        
-        .mobile-nav-item {
-            text-align: center;
-            padding: 5px 0;
-        }
-        
-        .mobile-nav-item a {
-            display: block;
-            color: #666;
+
+        .mobile-bottom-nav .mob-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 0;
             text-decoration: none;
-            font-size: 12px;
+            color: #666;
+            font-size: 0.7rem;
+            transition: color 0.3s ease;
         }
-        
-        .mobile-nav-item i {
-            font-size: 20px;
-            display: block;
+
+        .mobile-bottom-nav .mob-nav-btn i {
+            font-size: 1.3rem;
             margin-bottom: 3px;
         }
-        
-        .mobile-nav-item.active a {
+
+        .mobile-bottom-nav .mob-nav-btn:hover,
+        .mobile-bottom-nav .mob-nav-btn.active {
             color: var(--primary);
         }
-        
-        @media (max-width: 768px) {
-            .swiper-container {
-                height: 350px;
-            }
-            
-            .slide-content h2 {
-                font-size: 1.8rem;
-            }
-            
-            .slide-content p {
-                font-size: 1rem;
-            }
-            
-            .mobile-nav {
-                display: block;
-            }
-            
-            .footer {
-                padding-bottom: 80px;
-            }
-            
-            .section-title h2 {
-                font-size: 1.6rem;
-            }
-            
-            .cta-section h2 {
-                font-size: 1.8rem;
-            }
-            
-            .cta-phone {
-                font-size: 1.8rem;
-            }
+
+        .mobile-bottom-nav .mob-nav-btn.phone-btn {
+            color: var(--accent);
         }
-        
-        /* 返回顶部 */
-        .back-to-top {
+
+        .mobile-bottom-nav .mob-nav-btn.phone-btn i {
+            font-size: 1.5rem;
+        }
+
+        /* ========== 返回顶部 ========== */
+        .back-top {
             position: fixed;
-            bottom: 80px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
+            bottom: 90px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
             background: var(--primary);
             color: #fff;
             border-radius: 50%;
@@ -572,480 +810,649 @@
             transition: all 0.3s ease;
             z-index: 998;
             border: none;
-            box-shadow: 0 5px 20px rgba(0,102,204,0.3);
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.3);
+            font-size: 1.1rem;
         }
-        
-        .back-to-top.show {
+
+        .back-top.show {
             opacity: 1;
             visibility: visible;
         }
-        
-        .back-to-top:hover {
+
+        .back-top:hover {
             background: var(--secondary);
-            transform: translateY(-5px);
+            transform: translateY(-3px);
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 991px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content .hero-sub { font-size: 1.1rem; }
+            .hero-content .hero-sub span { display: inline; }
+            .hero-content .hero-sub span:not(:last-child)::after { margin-left: 12px; }
+
+            .main-nav .navbar-collapse {
+                background: #fff;
+                border-radius: 12px;
+                padding: 15px;
+                margin-top: 15px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            }
+
+            .main-nav.scrolled .nav-link { color: #333 !important; }
+            .main-nav .nav-link { color: #333 !important; }
+        }
+
+        @media (max-width: 767px) {
+            .hero-banner { min-height: 500px; }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content .hero-sub { font-size: 0.95rem; letter-spacing: 2px; }
+            .hero-content .hero-sub span:not(:last-child)::after { margin-left: 8px; }
+            .btn-cta { padding: 14px 36px; font-size: 1rem; }
+
+            .section-header h2 { font-size: 1.8rem; }
+            .section-header { margin-bottom: 40px; }
+
+            .products-section,
+            .policy-section,
+            .stats-section,
+            .why-section,
+            .cta-section { padding: 70px 0; }
+
+            .policy-item {
+                flex-direction: column !important;
+                gap: 25px;
+                margin-bottom: 40px;
+            }
+
+            .policy-item .policy-img { flex: none; width: 100%; }
+            .policy-item .policy-img img { height: 220px; }
+
+            .stat-item .stat-number { font-size: 2.2rem; }
+            .stat-item { margin-bottom: 20px; }
+
+            .cta-section h2 { font-size: 1.8rem; }
+            .cta-section .cta-phone { font-size: 2rem; }
+
+            .site-footer { padding: 50px 0 0; }
+            .site-footer .col-footer { margin-bottom: 35px; }
+
+            .mobile-bottom-nav { display: block; }
+            .site-footer { padding-bottom: 80px; }
+            body { padding-bottom: 0; }
+
+            .back-top { bottom: 80px; right: 15px; width: 42px; height: 42px; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 1.6rem; }
+            .hero-content .hero-sub { font-size: 0.85rem; }
         }
     </style>
 </head>
 <body>
-    <!-- 顶部信息栏 -->
-    <div class="top-bar d-none d-lg-block">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <span><i class="fa fa-phone"></i> 咨询热线：13520131960</span>
-                    <span class="ml-4"><i class="fa fa-clock-o"></i> 服务时间：9:00-18:00</span>
-                </div>
-                <div class="col-md-4 text-right">
-                    <a href="#"><i class="fa fa-weixin"></i> 微信咨询</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- 导航栏 -->
-    <nav class="navbar navbar-expand-lg">
+
+    <!-- ==================== 1. 透明导航栏 ==================== -->
+    <nav class="main-nav navbar navbar-expand-lg" id="mainNav">
         <div class="container">
             <a class="navbar-brand" href="#">
                 <i class="fa fa-credit-card"></i> 拉卡拉POS机代理
             </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="collapse navbar-collapse" id="navContent">
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">首页</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">电签POS机</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">代理加盟</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">智能POS机</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">关于我们</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">联系我们</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="#home">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">产品中心</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#policy">代理加盟</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">关于我们</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">联系我们</a></li>
                 </ul>
-                <a href="tel:13520131960" class="btn btn-primary ml-lg-3 d-none d-lg-inline-block">
+                <a href="tel:13520131960" class="nav-link nav-cta ml-lg-3 d-none d-lg-inline-block">
                     <i class="fa fa-phone"></i> 立即咨询
                 </a>
             </div>
         </div>
     </nav>
-    
-    <!-- Banner轮播 -->
-    <section class="banner-section">
-        <div class="swiper-container">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide" style="background-image: url('https://picsum.photos/1920/500?random=1');">
-                    <div class="slide-content">
-                        <h2 class="animate__animated animate__fadeInUp">拉卡拉POS机代理加盟</h2>
-                        <p class="animate__animated animate__fadeInUp animate__delay-1s">全国招商，零门槛加盟，高额分润</p>
-                        <a href="#" class="btn btn-primary animate__animated animate__fadeInUp animate__delay-2s">立即加盟</a>
-                    </div>
-                </div>
-                <div class="swiper-slide" style="background-image: url('https://picsum.photos/1920/500?random=2');">
-                    <div class="slide-content">
-                        <h2 class="animate__animated animate__fadeInUp">电签POS机热销中</h2>
-                        <p class="animate__animated animate__fadeInUp animate__delay-1s">费率低至0.38%，秒到账，稳定可靠</p>
-                        <a href="#" class="btn btn-accent animate__animated animate__fadeInUp animate__delay-2s">了解详情</a>
-                    </div>
-                </div>
-                <div class="swiper-slide" style="background-image: url('https://picsum.photos/1920/500?random=3');">
-                    <div class="slide-content">
-                        <h2 class="animate__animated animate__fadeInUp">智能POS机解决方案</h2>
-                        <p class="animate__animated animate__fadeInUp animate__delay-1s">支持扫码、刷卡、NFC多种支付方式</p>
-                        <a href="#" class="btn btn-primary animate__animated animate__fadeInUp animate__delay-2s">查看产品</a>
-                    </div>
-                </div>
+
+    <!-- ==================== 2. 全屏 Hero Banner ==================== -->
+    <section class="hero-banner" id="home">
+        <div class="hero-content">
+            <h1 class="animate__animated animate__fadeInUp">拉卡拉POS机代理加盟</h1>
+            <div class="hero-sub animate__animated animate__fadeInUp animate__delay-1s">
+                <span>官方授权</span>
+                <span>总部直签</span>
+                <span>分润丰厚</span>
             </div>
-            <div class="swiper-pagination"></div>
-            <div class="swiper-button-next"></div>
-            <div class="swiper-button-prev"></div>
+            <a href="tel:13520131960" class="btn-cta animate__animated animate__fadeInUp animate__delay-2s">
+                <i class="fa fa-phone"></i> 立即咨询
+            </a>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>向下滚动</span>
+            <i class="fa fa-angle-double-down"></i>
         </div>
     </section>
-    
-    <!-- 代理加盟政策 -->
-    <section class="policy-section">
+
+    <!-- ==================== 3. 产品中心 ==================== -->
+    <section class="products-section" id="products">
         <div class="container">
-            <div class="section-title">
-                <h2>代理加盟政策</h2>
-                <p>完善的加盟体系，助您轻松创业</p>
+            <div class="section-header">
+                <h2>热门产品</h2>
+                <p>全品类支付终端，满足各类商户需求</p>
+                <span class="title-line"></span>
             </div>
             <div class="row">
-                <div class="col-lg-4 col-md-6">
-                    <div class="policy-card">
-                        <div class="policy-icon">
-                            <i class="fa fa-shield"></i>
+                <!-- 电签POS机 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <img src="https://picsum.photos/400/400?random=11" alt="电签POS机">
+                            <span class="card-badge">热销</span>
                         </div>
-                        <h3>零门槛加盟</h3>
-                        <p>无需加盟费，无需保证金，只需一部手机即可开启创业之路，轻松成为拉卡拉代理商</p>
+                        <div class="card-body-custom">
+                            <h4>电签POS机</h4>
+                            <p>4G全网通，支持刷卡、扫码、NFC多种支付方式，电子签名，轻巧便携，商户首选。</p>
+                            <a href="tel:13520131960" class="card-link">了解详情 <i class="fa fa-arrow-right"></i></a>
+                        </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="policy-card">
-                        <div class="policy-icon">
-                            <i class="fa fa-money"></i>
+                <!-- 传统大POS机 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <img src="https://picsum.photos/400/400?random=12" alt="传统大POS机">
+                            <span class="card-badge">经典</span>
                         </div>
-                        <h3>高额分润</h3>
-                        <p>最高可达万分之十五的分润比例，交易不停，收益不断，真正的被动收入</p>
+                        <div class="card-body-custom">
+                            <h4>传统大POS机</h4>
+                            <p>稳定可靠，内置打印机即时出票，适合超市、餐饮等高频交易场景，经久耐用。</p>
+                            <a href="tel:13520131960" class="card-link">了解详情 <i class="fa fa-arrow-right"></i></a>
+                        </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="policy-card">
-                        <div class="policy-icon">
+                <!-- 智能POS机 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <img src="https://picsum.photos/400/400?random=13" alt="智能POS机">
+                            <span class="card-badge">推荐</span>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4>智能POS机</h4>
+                            <p>大屏触控，搭载安卓系统，支持收银管理、会员营销、库存管理等增值功能。</p>
+                            <a href="tel:13520131960" class="card-link">了解详情 <i class="fa fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 收款音响 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <img src="https://picsum.photos/400/400?random=14" alt="收款音响">
+                            <span class="card-badge">新品</span>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4>收款音响</h4>
+                            <p>语音实时播报到账金额，4G联网免布线，防漏单提醒，地摊商铺必备神器。</p>
+                            <a href="tel:13520131960" class="card-link">了解详情 <i class="fa fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 收款码 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <img src="https://picsum.photos/400/400?random=15" alt="收款码">
+                        </div>
+                        <div class="card-body-custom">
+                            <h4>收款码</h4>
+                            <p>聚合微信、支付宝、云闪付等多渠道收款，一码通用，到账快，费率低。</p>
+                            <a href="tel:13520131960" class="card-link">了解详情 <i class="fa fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 代理加盟政策 ==================== -->
+    <section class="policy-section" id="policy">
+        <div class="container">
+            <div class="section-header">
+                <h2>代理加盟政策</h2>
+                <p>六大核心政策保障，助您轻松创业无忧</p>
+                <span class="title-line"></span>
+            </div>
+
+            <!-- 政策1：代理条件（图左文右） -->
+            <div class="policy-item">
+                <div class="policy-img">
+                    <img src="https://picsum.photos/600/400?random=16" alt="代理条件">
+                </div>
+                <div class="policy-text">
+                    <div class="policy-icon-wrap">
+                        <i class="fa fa-user-plus"></i>
+                    </div>
+                    <h3>代理条件</h3>
+                    <p>零门槛加盟，无需行业经验。只要您有创业热情，认可拉卡拉品牌理念，即可申请成为代理商。不限学历、不限年龄，个人或团队均可加入。我们提供从零开始的全方位培训，让您快速上手，轻松开展业务。</p>
+                </div>
+            </div>
+
+            <!-- 政策2：分润政策（文左图右） -->
+            <div class="policy-item reverse">
+                <div class="policy-img">
+                    <img src="https://picsum.photos/600/400?random=17" alt="分润政策">
+                </div>
+                <div class="policy-text">
+                    <div class="policy-icon-wrap">
+                        <i class="fa fa-line-chart"></i>
+                    </div>
+                    <h3>分润政策</h3>
+                    <p>分润比例行业领先，最高可达万15+。交易不停，收益不断，享受长期的被动收入。分润日结到账，数据透明可查，独立后台实时查看每一笔交易和收益明细，让您的收入清清楚楚。</p>
+                </div>
+            </div>
+
+            <!-- 政策3：加盟费用（图左文右） -->
+            <div class="policy-item">
+                <div class="policy-img">
+                    <img src="https://picsum.photos/600/400?random=18" alt="加盟费用">
+                </div>
+                <div class="policy-text">
+                    <div class="policy-icon-wrap">
+                        <i class="fa fa-diamond"></i>
+                    </div>
+                    <h3>加盟费用</h3>
+                    <p>不收取任何加盟费和保证金，真正零成本创业。只需按需采购设备即可开始业务。我们提供灵活的采购方案，支持小额起步，随业务增长逐步扩大规模，降低您的创业风险。</p>
+                </div>
+            </div>
+
+            <!-- 政策4：培训支持（文左图右） -->
+            <div class="policy-item reverse">
+                <div class="policy-img">
+                    <img src="https://picsum.photos/600/400?random=19" alt="培训支持">
+                </div>
+                <div class="policy-text">
+                    <div class="policy-icon-wrap">
+                        <i class="fa fa-graduation-cap"></i>
+                    </div>
+                    <h3>培训支持</h3>
+                    <p>总部提供系统化的培训体系，包括产品知识、销售技巧、市场推广、客户维护等全方位课程。线上视频教学+线下实操培训相结合，专业导师一对一指导，确保每位代理商都能快速成长。</p>
+                </div>
+            </div>
+
+            <!-- 政策5：售后保障（图左文右） -->
+            <div class="policy-item">
+                <div class="policy-img">
+                    <img src="https://picsum.photos/600/400?random=20" alt="售后保障">
+                </div>
+                <div class="policy-text">
+                    <div class="policy-icon-wrap">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <h3>售后保障</h3>
+                    <p>7x24小时专属客服团队在线支持，设备故障免费换新，一年内非人为损坏全额保修。专业技术团队快速响应，确保您和商户的问题第一时间得到解决，让您无后顾之忧。</p>
+                </div>
+            </div>
+
+            <!-- 政策6：区域保护（文左图右） -->
+            <div class="policy-item reverse">
+                <div class="policy-img">
+                    <img src="https://picsum.photos/600/400?random=21" alt="区域保护">
+                </div>
+                <div class="policy-text">
+                    <div class="policy-icon-wrap">
+                        <i class="fa fa-map-marker"></i>
+                    </div>
+                    <h3>区域保护</h3>
+                    <p>严格实行区域保护政策，每个区域限量招募代理商，避免恶性竞争。签约代理商享有该区域的独家经营权，总部不直接在该区域发展终端商户，全力保障代理商的合法权益和利润空间。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 数据统计 ==================== -->
+    <section class="stats-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>实力见证</h2>
+                <p>数据说明一切，选择拉卡拉就是选择成功</p>
+                <span class="title-line"></span>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <div class="stat-icon">
                             <i class="fa fa-users"></i>
                         </div>
-                        <h3>团队扶持</h3>
-                        <p>专业团队一对一指导，从市场开拓到售后服务全程支持，让您无忧创业</p>
+                        <div class="stat-number">
+                            <span class="counter" data-target="10000">0</span><span class="stat-unit">+</span>
+                        </div>
+                        <div class="stat-label">全国代理商</div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="policy-card">
-                        <div class="policy-icon">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fa fa-map-marker"></i>
+                        </div>
+                        <div class="stat-number">
+                            <span class="counter" data-target="50">0</span><span class="stat-unit">+</span>
+                        </div>
+                        <div class="stat-label">覆盖城市</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fa fa-server"></i>
+                        </div>
+                        <div class="stat-number">
+                            <span class="counter" data-target="99.9" data-decimal="1">0</span><span class="stat-unit">%</span>
+                        </div>
+                        <div class="stat-label">系统稳定率</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fa fa-headphones"></i>
+                        </div>
+                        <div class="stat-number">
+                            <span class="counter" data-target="24">0</span><span class="stat-unit">h</span>
+                        </div>
+                        <div class="stat-label">全天候客服</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. 为什么选择我们 ==================== -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择我们</h2>
+                <p>四大核心优势，助您在支付行业脱颖而出</p>
+                <span class="title-line"></span>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fa fa-certificate"></i>
+                        </div>
+                        <h3>官方授权</h3>
+                        <p>央行颁发支付牌照，正规一清机构，资金安全有保障，代理商权益受法律保护。</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fa fa-money"></i>
+                        </div>
+                        <h3>分润丰厚</h3>
+                        <p>行业顶级分润比例，交易不停收益不断，日结到账，独立后台数据透明可查。</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fa fa-handshake-o"></i>
+                        </div>
+                        <h3>全程支持</h3>
+                        <p>从培训到售后全流程扶持，专业团队一对一指导，让您轻松上手快速盈利。</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-card">
+                        <div class="why-icon">
                             <i class="fa fa-truck"></i>
                         </div>
                         <h3>快速发货</h3>
-                        <p>全国仓库直发，当天订单当天发货，顺丰快递配送，确保机器快速到达</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="policy-card">
-                        <div class="policy-icon">
-                            <i class="fa fa-headphones"></i>
-                        </div>
-                        <h3>售后保障</h3>
-                        <p>7x24小时客服在线，机器问题随时解决，让您和客户都满意</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="policy-card">
-                        <div class="policy-icon">
-                            <i class="fa fa-line-chart"></i>
-                        </div>
-                        <h3>数据透明</h3>
-                        <p>独立后台管理系统，交易数据实时查看，收益明细一目了然</p>
+                        <p>全国仓库直发，当天订单当天发货，顺丰快递配送，设备快速到达您的手中。</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- 热门产品 -->
-    <section class="products-section">
+
+    <!-- ==================== 7. CTA 联系区 ==================== -->
+    <section class="cta-section" id="contact">
         <div class="container">
-            <div class="section-title">
-                <h2>热门产品推荐</h2>
-                <p>精选优质POS机产品，满足不同商户需求</p>
-            </div>
-            <div class="row">
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=10" alt="拉卡拉电签POS机">
-                            <span class="product-badge">热销</span>
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉电签POS机</h4>
-                            <p>4G全网通，支持扫码刷卡</p>
-                            <div class="product-price">
-                                ¥299 <small>¥399</small>
-                            </div>
-                        </div>
-                    </div>
+            <div class="cta-inner">
+                <h2>立即开启财富之路</h2>
+                <p class="cta-desc">全国招商热线，专业顾问一对一为您解答，助您轻松创业</p>
+                <div class="cta-phone">
+                    <i class="fa fa-phone"></i> 13520131960
                 </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=11" alt="拉卡拉智能POS机">
-                            <span class="product-badge">推荐</span>
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉智能POS机</h4>
-                            <p>大屏触控，多功能一体</p>
-                            <div class="product-price">
-                                ¥599 <small>¥799</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=12" alt="拉卡拉传统大机">
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉传统大机</h4>
-                            <p>稳定可靠，出纸小票</p>
-                            <div class="product-price">
-                                ¥399 <small>¥499</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=13" alt="拉卡拉MPOS">
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉MPOS</h4>
-                            <p>小巧便携，蓝牙连接</p>
-                            <div class="product-price">
-                                ¥199 <small>¥299</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=14" alt="拉卡拉扫码枪">
-                            <span class="product-badge">新品</span>
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉扫码枪</h4>
-                            <p>快速扫码，支持聚合支付</p>
-                            <div class="product-price">
-                                ¥249 <small>¥349</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=15" alt="拉卡拉收银机">
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉收银机</h4>
-                            <p>智能收银，店铺管理</p>
-                            <div class="product-price">
-                                ¥1299 <small>¥1599</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=16" alt="拉卡拉云音箱">
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉云音箱</h4>
-                            <p>语音播报，防漏单</p>
-                            <div class="product-price">
-                                ¥99 <small>¥149</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="product-card">
-                        <div class="product-img">
-                            <img src="https://picsum.photos/300/300?random=17" alt="拉卡拉刷脸设备">
-                            <span class="product-badge">爆款</span>
-                        </div>
-                        <div class="product-info">
-                            <h4>拉卡拉刷脸设备</h4>
-                            <p>刷脸支付，科技感十足</p>
-                            <div class="product-price">
-                                ¥899 <small>¥1199</small>
-                            </div>
-                        </div>
-                    </div>
+                <div class="cta-btns">
+                    <a href="tel:13520131960" class="btn-cta">
+                        <i class="fa fa-phone"></i> 立即拨打咨询
+                    </a>
+                    <a href="#policy" class="btn-cta-outline">
+                        <i class="fa fa-file-text-o"></i> 查看加盟政策
+                    </a>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- 为什么选择我们 -->
-    <section class="advantages-section">
-        <div class="container">
-            <div class="section-title">
-                <h2>为什么选择我们</h2>
-                <p>专业团队，优质服务，值得信赖</p>
-            </div>
-            <div class="row">
-                <div class="col-lg-3 col-md-6">
-                    <div class="advantage-card">
-                        <div class="advantage-icon">
-                            <i class="fa fa-check-circle"></i>
-                        </div>
-                        <h3>正规一清机</h3>
-                        <p>拉卡拉支付牌照，央行监管，资金安全有保障</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="advantage-card">
-                        <div class="advantage-icon">
-                            <i class="fa fa-bolt"></i>
-                        </div>
-                        <h3>秒到账</h3>
-                        <p>D0秒到账服务，资金周转无忧，刷卡即到</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="advantage-card">
-                        <div class="advantage-icon">
-                            <i class="fa fa-lock"></i>
-                        </div>
-                        <h3>费率稳定</h3>
-                        <p>费率透明稳定，不跳码不涨价，长期合作</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="advantage-card">
-                        <div class="advantage-icon">
-                            <i class="fa fa-star"></i>
-                        </div>
-                        <h3>优质服务</h3>
-                        <p>专业客服团队，7x24小时在线解答疑问</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- 联系方式CTA -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>立即加盟，开启财富之路</h2>
-            <p>全国招商热线，专业顾问一对一解答</p>
-            <div class="cta-phone">
-                <i class="fa fa-phone"></i> 13520131960
-            </div>
-            <a href="tel:13520131960" class="btn btn-accent btn-lg">
-                <i class="fa fa-phone"></i> 立即拨打咨询
-            </a>
-        </div>
-    </section>
-    
-    <!-- 页脚 -->
-    <footer class="footer">
+
+    <!-- ==================== 8. 页脚 ==================== -->
+    <footer class="site-footer">
         <div class="container">
             <div class="row">
-                <div class="col-lg-4 col-md-6">
-                    <h4 class="footer-title">关于我们</h4>
-                    <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">
-                        拉卡拉POS机代理加盟中心，专注于拉卡拉POS机代理加盟业务，为全国商户提供优质的支付解决方案。我们拥有专业的团队和完善的服务体系，致力于帮助创业者实现财富梦想。
-                    </p>
+                <!-- 公司介绍 -->
+                <div class="col-lg-4 col-md-6 col-footer">
+                    <h4 class="footer-title">公司介绍</h4>
+                    <div class="footer-about">
+                        <p>拉卡拉POS机代理加盟中心，专注于拉卡拉支付产品的代理加盟业务。我们致力于为全国商户提供安全、便捷的支付解决方案，为创业者提供优质的加盟平台和全程扶持。</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fa fa-wechat"></i></a>
+                            <a href="#"><i class="fa fa-weibo"></i></a>
+                            <a href="#"><i class="fa fa-qq"></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-lg-2 col-md-6">
-                    <h4 class="footer-title">快速导航</h4>
+                <!-- 产品中心 -->
+                <div class="col-lg-2 col-md-6 col-footer">
+                    <h4 class="footer-title">产品中心</h4>
                     <ul class="footer-links">
-                        <li><a href="#">首页</a></li>
-                        <li><a href="#">电签POS机</a></li>
-                        <li><a href="#">代理加盟</a></li>
-                        <li><a href="#">智能POS机</a></li>
-                        <li><a href="#">关于我们</a></li>
+                        <li><a href="#products"><i class="fa fa-angle-right"></i> 电签POS机</a></li>
+                        <li><a href="#products"><i class="fa fa-angle-right"></i> 传统大POS机</a></li>
+                        <li><a href="#products"><i class="fa fa-angle-right"></i> 智能POS机</a></li>
+                        <li><a href="#products"><i class="fa fa-angle-right"></i> 收款音响</a></li>
+                        <li><a href="#products"><i class="fa fa-angle-right"></i> 收款码</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="footer-title">热门产品</h4>
+                <!-- 代理加盟 -->
+                <div class="col-lg-2 col-md-6 col-footer">
+                    <h4 class="footer-title">代理加盟</h4>
                     <ul class="footer-links">
-                        <li><a href="#">拉卡拉电签POS机</a></li>
-                        <li><a href="#">拉卡拉智能POS机</a></li>
-                        <li><a href="#">拉卡拉传统大机</a></li>
-                        <li><a href="#">拉卡拉MPOS</a></li>
-                        <li><a href="#">拉卡拉扫码枪</a></li>
+                        <li><a href="#policy"><i class="fa fa-angle-right"></i> 代理条件</a></li>
+                        <li><a href="#policy"><i class="fa fa-angle-right"></i> 分润政策</a></li>
+                        <li><a href="#policy"><i class="fa fa-angle-right"></i> 加盟费用</a></li>
+                        <li><a href="#policy"><i class="fa fa-angle-right"></i> 培训支持</a></li>
+                        <li><a href="#policy"><i class="fa fa-angle-right"></i> 售后保障</a></li>
+                        <li><a href="#policy"><i class="fa fa-angle-right"></i> 区域保护</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="footer-title">联系我们</h4>
-                    <div class="footer-contact">
-                        <p><i class="fa fa-phone"></i> 13520131960</p>
-                        <p><i class="fa fa-envelope"></i> service@lakala.com</p>
-                        <p><i class="fa fa-map-marker"></i> 北京市海淀区丹棱街3号中国电子大厦</p>
-                        <p><i class="fa fa-clock-o"></i> 工作时间：9:00-18:00</p>
+                <!-- 联系方式 -->
+                <div class="col-lg-4 col-md-6 col-footer">
+                    <h4 class="footer-title">联系方式</h4>
+                    <div class="footer-contact-item">
+                        <i class="fa fa-phone"></i>
+                        <span>咨询热线：13520131960</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa fa-clock-o"></i>
+                        <span>服务时间：周一至周日 9:00-21:00</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa fa-map-marker"></i>
+                        <span>地址：北京市海淀区丹棱街3号中国电子大厦</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa fa-envelope"></i>
+                        <span>邮箱：service@lakala.com</span>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>Copyright © 2024 拉卡拉POS机代理加盟中心 版权所有</p>
+                <p>Copyright &copy; 2024 拉卡拉POS机代理加盟中心 版权所有</p>
                 <p><a href="#">鄂ICP备18026574号</a></p>
             </div>
         </div>
     </footer>
-    
-    <!-- 手机底部导航 -->
-    <div class="mobile-nav d-lg-none">
-        <div class="row no-gutters">
-            <div class="col-3 mobile-nav-item active">
-                <a href="#"><i class="fa fa-home"></i>首页</a>
-            </div>
-            <div class="col-3 mobile-nav-item">
-                <a href="#"><i class="fa fa-credit-card"></i>产品</a>
-            </div>
-            <div class="col-3 mobile-nav-item">
-                <a href="#"><i class="fa fa-users"></i>加盟</a>
-            </div>
-            <div class="col-3 mobile-nav-item">
-                <a href="tel:13520131960"><i class="fa fa-phone"></i>电话</a>
+
+    <!-- ==================== 9. 手机底部导航 ==================== -->
+    <div class="mobile-bottom-nav" id="mobileNav">
+        <div class="container">
+            <div class="row no-gutters">
+                <div class="col-4">
+                    <a href="tel:13520131960" class="mob-nav-btn phone-btn">
+                        <i class="fa fa-phone"></i>
+                        <span>电话咨询</span>
+                    </a>
+                </div>
+                <div class="col-4">
+                    <a href="#contact" class="mob-nav-btn">
+                        <i class="fa fa-comments"></i>
+                        <span>在线咨询</span>
+                    </a>
+                </div>
+                <div class="col-4">
+                    <a href="#" class="mob-nav-btn">
+                        <i class="fa fa-wechat"></i>
+                        <span>微信联系</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-    
+
     <!-- 返回顶部 -->
-    <button class="back-to-top" id="backToTop">
+    <button class="back-top" id="backTop">
         <i class="fa fa-arrow-up"></i>
     </button>
-    
-    <!-- Scripts -->
+
+    <!-- ==================== Scripts ==================== -->
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@4.5.1/dist/js/swiper.min.js"></script>
-    
+
     <script>
-        // 初始化Swiper
-        var bannerSwiper = new Swiper('.swiper-container', {
-            loop: true,
-            autoplay: {
-                delay: 5000,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            effect: 'fade',
-            fadeEffect: {
-                crossFade: true
-            }
-        });
-        
-        // 返回顶部
-        $(window).scroll(function() {
-            if ($(this).scrollTop() > 300) {
-                $('#backToTop').addClass('show');
+    $(function () {
+
+        // ========== 导航栏滚动变色 ==========
+        $(window).on('scroll', function () {
+            var scrollTop = $(this).scrollTop();
+            if (scrollTop > 100) {
+                $('#mainNav').addClass('scrolled');
             } else {
-                $('#backToTop').removeClass('show');
+                $('#mainNav').removeClass('scrolled');
             }
-        });
-        
-        $('#backToTop').click(function() {
-            $('html, body').animate({scrollTop: 0}, 500);
-            return false;
-        });
-        
-        // 导航栏滚动效果
-        $(window).scroll(function() {
-            if ($(this).scrollTop() > 50) {
-                $('.navbar').addClass('scrolled');
+
+            // 返回顶部按钮
+            if (scrollTop > 400) {
+                $('#backTop').addClass('show');
             } else {
-                $('.navbar').removeClass('scrolled');
+                $('#backTop').removeClass('show');
             }
         });
+
+        // ========== 返回顶部 ==========
+        $('#backTop').on('click', function () {
+            $('html, body').animate({ scrollTop: 0 }, 600);
+        });
+
+        // ========== 平滑滚动 ==========
+        $('a[href^="#"]').on('click', function (e) {
+            var target = $(this.getAttribute('href'));
+            if (target.length) {
+                e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: target.offset().top - 70
+                }, 600);
+                // 关闭移动端菜单
+                $('.navbar-collapse').collapse('hide');
+            }
+        });
+
+        // ========== 数字计数动画 ==========
+        var countersStarted = false;
+
+        function startCounters() {
+            if (countersStarted) return;
+            var statsSection = $('.stats-section');
+            if (!statsSection.length) return;
+
+            var sectionTop = statsSection.offset().top;
+            var windowBottom = $(window).scrollTop() + $(window).height();
+
+            if (windowBottom > sectionTop + 100) {
+                countersStarted = true;
+                $('.counter').each(function () {
+                    var $this = $(this);
+                    var target = parseFloat($this.data('target'));
+                    var decimal = parseInt($this.data('decimal')) || 0;
+                    var duration = 2000;
+                    var startTime = null;
+
+                    function animate(timestamp) {
+                        if (!startTime) startTime = timestamp;
+                        var progress = Math.min((timestamp - startTime) / duration, 1);
+                        // easeOutQuart
+                        var ease = 1 - Math.pow(1 - progress, 4);
+                        var current = ease * target;
+
+                        if (decimal > 0) {
+                            $this.text(current.toFixed(decimal));
+                        } else {
+                            $this.text(Math.floor(current).toLocaleString());
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            if (decimal > 0) {
+                                $this.text(target.toFixed(decimal));
+                            } else {
+                                $this.text(target.toLocaleString());
+                            }
+                        }
+                    }
+
+                    requestAnimationFrame(animate);
+                });
+            }
+        }
+
+        $(window).on('scroll', startCounters);
+        startCounters(); // 初始检查
+
+        // ========== 滚动入场动画（简易 IntersectionObserver） ==========
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        $(entry.target).addClass('animate__animated animate__fadeInUp');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            $('.product-card, .policy-item, .why-card, .stat-item').each(function () {
+                $(this).css('opacity', '0');
+                observer.observe(this);
+            });
+        } else {
+            // 降级：直接显示
+            $('.product-card, .policy-item, .why-card, .stat-item').css('opacity', '1');
+        }
+
+    });
     </script>
 </body>
 </html>
